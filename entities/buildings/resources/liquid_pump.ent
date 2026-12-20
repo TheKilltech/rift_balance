@@ -16,7 +16,7 @@ EntityBlueprint  // liquid_pump
 		min_radius_effect   "voice_over/announcement/pump_too_close"
 		order				"1"
 		radius_name			"pump"
-		min_radius			"20"
+		min_radius			"10"
 		overrides			"liquid_mine,pipe"
 
 		building_functionality	"BUILD_ON_WATER|PIPE_MODE|NO_FOUNDATION"
@@ -170,16 +170,15 @@ EntityBlueprint  // liquid_pump
 
 	LuaDesc
 	{
-		script "lua/buildings/building.lua"
-
+		script "lua/buildings/resources/liquid_pump.lua"
 
 		database
 		{
-			cone_effect			string:"build_cone_1x1"
-			cone_effect_sell	string:"sell_small"
-			range				float:"20"
-			display_radius_group	 string:"liquid_pump"
-			display_radius_blueprint string:"effects/decals/range_circle_repair"			
+			cone_effect					string:"build_cone_1x1"
+			cone_effect_sell			string:"sell_small"
+			range						float:"10"
+			display_radius_group		string:"liquid_pump"
+			display_radius_blueprint	string:"effects/decals/range_circle_repair"
 		}
 	}
 
@@ -451,7 +450,7 @@ EntityBlueprint  // liquid_pump_new  -- needed for compatibility
 		//upgrade				"buildings/resources/liquid_pump_new_lvl_3"
 		require 			"headquarters"
 		radius_name			"pump"
-		min_radius			"20"
+		min_radius			"10"
 		type				"liquid_mine"
 		overrides			"liquid_mine,pipe"
 
@@ -635,7 +634,7 @@ EntityBlueprint  // liquid_pump_new_lvl_2
 		upgrade				"buildings/resources/liquid_pump_new_lvl_3"
 		require 			"headquarters"
 		radius_name			"pump"
-		min_radius			"20"
+		min_radius			"10"
 		type				"liquid_mine"
 		overrides			"liquid_mine,pipe"
 
@@ -869,7 +868,7 @@ EntityBlueprint  // liquid_pump_new_lvl_3
 		menu_icon			"gui/hud/building_icons/liquid_pump_lvl3"
 		require 			"headquarters"
 		radius_name			"pump"
-		min_radius			"20"
+		min_radius			"10"
 		type				"liquid_mine"
 		overrides			"liquid_mine,pipe"
 
