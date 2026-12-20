@@ -59,15 +59,17 @@ function headquarters:OnRemove()
 end
 
 function headquarters:OnDestroy()
-	PlayerService:ResetEnergyLvl( 0 )
+	local player = PlayerService:GetPlayerForEntity(self.entity)
+	PlayerService:ResetEnergyLvl( player )
 	return false
 end
 
 function headquarters:OnBuildingEnd()
 	radar.OnBuildingEnd(self)
+	local player = PlayerService:GetPlayerForEntity(self.entity)
 	self.portalEnergy = EntityService:SpawnAndAttachEntity( "buildings/main/headquarters/portal", self.entity, "att_portal", "" )
 	self:RegisterHandler( self.entity, "EnteredTriggerEvent",  "OnEnteredTriggerEvent" )
-	PlayerService:SetEnergyLvl( 0, BuildingService:GetBuildingLevel( self.entity ) )
+	PlayerService:SetEnergyLvl( player, BuildingService:GetBuildingLevel( self.entity ) )
 	local range = self.data:GetFloat("range")
 	BuildingService:CreateRadarComponent( self.entity, range );	
 end

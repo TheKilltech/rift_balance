@@ -167,7 +167,7 @@ function wall_energy:DrainShield()
 end
 
 function wall_energy:GetRegenComponent()
-	if not self.healthChild == nil then self:MakeShield() end
+	if self.healthChild == nil then self:MakeShield() end
 	
 	--Check for the shield entity, and re-create it if it is missing.
 	if (self.healthChild == INVALID_ID or HealthService:GetHealth(self.healthChild)== -1) then

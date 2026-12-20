@@ -36,7 +36,7 @@ function resource_earthquake:Activated()
 	local ent = ResourceService:FindEmptySpace( minDistanceFromPlayer, maxDistanceFromPlayer )
 	local resourceTemplate = "resources/volume_template_resource"
 
-	LogService:Log( "resource_earthquake:Activated " .. resource .. " min: ".. tostring(self.minAmount).." max: ".. tostring(self.maxAmount).." inf: ".. tostring(self.isInfinite))
+	LogService:Log( "resource_earthquake:Activated " .. resource .. " min: ".. tostring(minAmount).." max: ".. tostring(maxAmount).." inf: ".. tostring(isInfinite))
 	
 	if ( ent ~= INVALID_ID ) then
 		local centerEnt = INVALID_ID
