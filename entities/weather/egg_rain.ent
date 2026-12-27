@@ -1,0 +1,61 @@
+EntityBlueprint  // egg_rain
+{
+	name "weather/egg_rain"
+
+	LuaDesc
+	{
+		script "lua/weather/meteor_shower.lua"
+	}
+
+	WorldEffectComponent
+	{
+		damage_per_sec							"0"
+		type									"global"
+		time_of_day 							"scripts/scene_params/meteor_shower.td"
+		max_health_percentage_damage_threshold	"0"
+	}
+
+	DatabaseDesc
+	{
+		meteor_blueprint		string:"weather/egg_rain_projectile"
+		type					string:"in_place"
+		warning_bp				string:""
+		spawn_time				float:"0.1"
+		delay					float:"0.0"
+		meteors_in_one_spawn	int:"3"
+		duration				int:"60"
+		radius					int:"60"
+		speed					float:"140"
+		spread					float:"15"
+	}
+}
+
+EntityBlueprint  // egg_rain_projectile
+{
+	name           "weather/egg_rain_projectile"
+	base_blueprint "weather/meteor_small"
+
+	ProjectileAmmoComponent
+	{
+		on_enemy_hit_effect		"effects/world/egg_rain_impact"
+		on_world_hit_effect		"effects/world/egg_rain_impact"
+		destroy_pattern			"default"
+		collision_3d			"world_blocker|world"
+
+		DamagePattern
+		{
+			area_damage_radius	"5"
+
+			Damages
+			{
+				Damage
+				{
+					value	"0.0"
+					type	"meteor"
+				}
+			}
+		}
+	}
+}
+
+

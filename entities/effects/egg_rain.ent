@@ -1,0 +1,28 @@
+EntityBlueprint
+{
+	name "effects/world/egg_rain_impact"
+
+	base_blueprint "effects/no_lifetime"
+
+	LuaDesc
+	{
+		script "lua/weather/egg_rain_impact.lua"
+
+		database
+		{
+			egg_blueprint		string:"units/ground/timed_egg_stickrid"
+			hatch_time_min		float:"30"
+			hatch_time_max		float:"45"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"arachnoid"
+			creature_blueprint	string:"units/ground/stickrid"
+		}
+	}
+
+	LifeTimeDesc
+	{
+		time "1.0"
+	}
+}
