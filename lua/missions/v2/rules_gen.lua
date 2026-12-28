@@ -778,6 +778,12 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 		end
 		
 	elseif part == "biome_core" then
+		
+		local max_level = 0
+		if Contains({"brutal", "extreme", "coop_campaign_brutal"}, difficulty) then max_level = 2
+		elseif Contains({"hard", "coop_campaign_hard"}, difficulty)            then max_level = 1
+		end
+		
 		if biome == "acid" then
 			return {
 				{ action = "spawn_acid_rain",                type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 3,                    logicFile="logic/weather/acid_rain.logic",     minTime = 30, maxTime = 60,  weight = 0.5 },
@@ -785,6 +791,7 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 				{ action = "spawn_meteor_shower",            type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 4,                    logicFile="logic/weather/meteor_shower.logic", minTime = 25, maxTime = 30,  weight = 0.5 },
 				{ action = "spawn_tornado_acid_near_player", type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 3, maxEventLevel = 4, logicFile="logic/weather/tornado_acid_near_player.logic",                   weight = 0.5 },
 				{ action = "spawn_tornado_acid_near_base",   type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 4,                    logicFile="logic/weather/tornado_acid_near_base.logic",                     weight = 0.5 },
+				{ action = "spawn_egg_rain_granan",          type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 5,                    logicFile="logic/weather/egg_rain.logic",      minTime = 45, maxTime = 90,  weight = 0.3,  bindingParams = { egg_blueprint = "units/ground/timed_egg_granan",  max_level = max_level } },
 			}
 		elseif biome == "caverns" then
 			return {
@@ -799,6 +806,7 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 				{ action = "spawn_solar_burn",               type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/solar_burn.logic",          minTime = 20, maxTime = 45,   weight = 4,    weather = "SUN"  },
 				{ action = "spawn_dust_storm",               type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/dust_storm.logic",          minTime = 60, maxTime = 120,  weight = 2,    weather = "WIND" },
 				{ action = "spawn_wind_strong",              type = "POSITIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/wind_strong.logic",         minTime = 60, maxTime = 120,  weight = 0.5,  weather = "WIND" },
+				{ action = "spawn_egg_rain_mushbit",         type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 5,                    logicFile="logic/weather/egg_rain.logic",            minTime = 45, maxTime = 90,   weight = 0.8,  bindingParams = { egg_blueprint = "units/ground/timed_egg_mushbit",  max_level = max_level } },
 			}
 		elseif biome == "ice" then
 			return {
@@ -820,6 +828,8 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 				{ action = "spawn_wind_strong",              type = "POSITIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/wind_strong.logic",            minTime = 60, maxTime = 120 },
 				{ action = "spawn_tornado_near_player",      type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1, maxEventLevel = 2, logicFile="logic/weather/tornado_near_player.logic",                                 weight = 0.35 },
 				{ action = "spawn_tornado_near_base",        type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 3,                    logicFile="logic/weather/tornado_near_base.logic",                                   weight = 0.35 },
+				{ action = "spawn_egg_rain_canoptrix",       type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 6,                    logicFile="logic/weather/egg_rain.logic",               minTime = 45, maxTime = 90,  weight = 0.3, bindingParams = { egg_blueprint = "units/ground/timed_egg_canoptrix", max_level = max_level } },
+				{ action = "spawn_blizzard",                 type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/blizzard.logic",               minTime = 60, maxTime = 120, weight = 1 },
 				{ action = "spawn_meteor_shower",            type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/meteor_shower.logic",          minTime = 25, maxTime = 30,  weight = 0.3 },
 				{ action = "spawn_firestorm",                type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/firestorm.logic",              minTime = 60, maxTime = 120, weight = 0.5 },
 				{ action = "spawn_fireflies",                type = "POSITIVE", gameStates="IDLE",           minEventLevel = 1,                    logicFile="logic/weather/fireflies.logic",              minTime = 60, maxTime = 120, weight = 1 },
@@ -830,13 +840,15 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 				{ action = "spawn_volcanic_ash_clouds",      type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/volcanic_ash_clouds.logic", minTime = 60, maxTime = 120,  weight = 1.0 },
 				{ action = "spawn_tornado_fire_near_player", type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 3, maxEventLevel = 4, logicFile="logic/weather/tornado_fire_near_player.logic",                          weight = 0.5 },
 				{ action = "spawn_tornado_fire_near_base",   type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 4,                    logicFile="logic/weather/tornado_fire_near_base.logic",                            weight = 0.5 },
+				{ action = "spawn_egg_rain_morirot",         type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 8,                    logicFile="logic/weather/egg_rain.logic",            minTime = 45, maxTime = 90,   weight = 0.1, bindingParams = { egg_blueprint = "units/ground/timed_egg_morirot",  max_level = max_level } },
 				{ action = "spawn_firestorm",                type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/firestorm.logic",           minTime = 60, maxTime = 120,  weight = 1 },
 			}
 		elseif biome == "metallic" then
 			return {
 				{ action = "spawn_blue_hail",                type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 4,                    logicFile="logic/weather/blue_hail.logic",        minTime = 30, maxTime = 60,   weight = 0.25 },
 				{ action = "spawn_thunderstorm",             type = "NEGATIVE", gameStates="ATTACK|IDLE",    minEventLevel = 2,                    logicFile="logic/weather/thunderstorm.logic",     minTime = 60, maxTime = 120 },
-				{ action = "spawn_wind_strong",              type = "POSITIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/wind_strong.logic",      minTime = 60,  maxTime = 120, weight = 1 },
+				{ action = "spawn_wind_strong",              type = "POSITIVE", gameStates="ATTACK|IDLE",    minEventLevel = 1,                    logicFile="logic/weather/wind_strong.logic",      minTime = 60, maxTime = 120,  weight = 1 },
+				{ action = "spawn_egg_rain_wingmite",        type = "NEGATIVE", gameStates="IDLE",           minEventLevel = 4,                    logicFile="logic/weather/egg_rain.logic",         minTime = 45, maxTime = 90,   weight = 0.25, bindingParams = { egg_blueprint = "units/ground/timed_egg_wingmite",  max_level = max_level } },
 			}
 		elseif biome == "swamp" then
 			return {
@@ -849,8 +861,9 @@ function Default_GameEvents(missionTypeOrParam, difficulty, threat, biome, part)
 				{ action = "spawn_fireflies",                  type = "POSITIVE", gameStates="IDLE",         minEventLevel = 1,                    logicFile="logic/weather/fireflies.logic",        minTime = 60,  maxTime = 120, weight = 4 },
 				{ action = "spawn_blooming_air",               type = "POSITIVE", gameStates="IDLE",         minEventLevel = 5,                    logicFile="logic/weather/blooming_air.logic",     minTime = 120, maxTime = 180, weight = 4 },
 				{ action = "spawn_monsoon",                    type = "NEGATIVE", gameStates="ATTACK|IDLE",  minEventLevel = 1,                    logicFile="logic/weather/monsoon.logic",          minTime = 60,  maxTime = 120, weight = 2 },
-				{ action = "spawn_tornado_acid_near_player",   type = "NEGATIVE", gameStates="ATTACK|IDLE",  minEventLevel = 3, maxEventLevel = 4, logicFile="logic/weather/tornado_acid_near_player.logic", weight = 0.5 },
+				{ action = "spawn_tornado_acid_near_player",   type = "NEGATIVE", gameStates="ATTACK|IDLE",  minEventLevel = 3, maxEventLevel = 4, logicFile="logic/weather/tornado_acid_near_player.logic",                       weight = 0.5 },
 				{ action = "spawn_tornado_acid_near_base",     type = "NEGATIVE", gameStates="IDLE",         minEventLevel = 4,                    logicFile="logic/weather/tornado_acid_near_base.logic",                         weight = 0.5 },
+				{ action = "spawn_egg_rain_stickrid",          type = "NEGATIVE", gameStates="IDLE",         minEventLevel = 5,                    logicFile="logic/weather/egg_rain.logic",         minTime = 45, maxTime = 90,   weight = 0.2, bindingParams = { egg_blueprint = "units/ground/timed_egg_stickrid",  max_level = max_level } },
 				{ action = "spawn_comet_boss_mudroner_acid",   type = "NEGATIVE", gameStates="IDLE",         minEventLevel = 5,                    logicFile="logic/event/comet_boss_mudroner_acid.logic"  },
 				{ action = "spawn_comet_boss_mudroner_cryo",   type = "NEGATIVE", gameStates="IDLE",         minEventLevel = 5,                    logicFile="logic/event/comet_boss_mudroner_cryo.logic"  },
 				{ action = "spawn_comet_boss_mudroner_energy", type = "NEGATIVE", gameStates="IDLE",         minEventLevel = 5,                    logicFile="logic/event/comet_boss_mudroner_energy.logic"  },
