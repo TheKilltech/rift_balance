@@ -1,3 +1,6 @@
+local debug_log = require("lua/utils/debug_log.lua")
+local log = debug_log.Get("egg_rain", debug_log.levels.WARNING)
+
 class 'egg_rain' ( LuaGraphNode )
 
 function egg_rain:__init()
@@ -15,7 +18,7 @@ function egg_rain:Activated()
 	end)
 
 	if not ok then
-		LogService:Log("egg_rain:Activated - " .. tostring(err))
+		log.error("egg_rain:Activated - %s", err)
 	end
 end
 
@@ -62,7 +65,7 @@ function egg_rain:OnEnterWait(state)
 	end)
 
 	if not ok then
-		LogService:Log("egg_rain:OnEnterWait - " .. tostring(err))
+		log.error("egg_rain:OnEnterWait - %s", err)
 	end
 end
 
@@ -72,7 +75,7 @@ function egg_rain:OnExitWait(state)
 	end)
 
 	if not ok then
-		LogService:Log("egg_rain:OnExitWait - " .. tostring(err))
+		log.error("egg_rain:OnExitWait - %s", err)
 	end
 end
 

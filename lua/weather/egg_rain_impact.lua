@@ -1,3 +1,6 @@
+local debug_log = require("lua/utils/debug_log.lua")
+local log = debug_log.Get("egg_rain", debug_log.levels.WARN)
+
 class 'egg_rain_impact' ( LuaEntityObject )
 
 local liquidTerrainTypes = {
@@ -20,7 +23,7 @@ function egg_rain_impact:init()
 	end)
 
 	if not ok then
-		LogService:Log("egg_rain_impact:init - " .. tostring(err))
+		log.error("egg_rain_impact:init - %s", err)
 	end
 end
 
@@ -42,25 +45,25 @@ function egg_rain_impact:OnInit()
 	local terrainType   = EnvironmentService:GetTerrainTypeUnderEntity(self.entity)
 	pos.y = math.max(terrainHeight + 0.1, pos.y)
 
-	LogService:Log("egg_rain_impact:OnInit - terrain_type='" .. terrainType .. "'")
+	log.debug("egg_rain_impact:OnInit - terrain_type='%s'", terrainType)
 
 	if liquidTerrainTypes[terrainType] then
-		LogService:Log("egg_rain_impact:OnInit - rejected liquid terrain")
+		log.info("egg_rain_impact:OnInit - rejected liquid terrain")
 		return
 	end
 
 	if UnitService:IsOnNavigationFreeSpace(pos) == false then
-		LogService:Log("egg_rain_impact:OnInit - invalid navigation position")
+		log.info("egg_rain_impact:OnInit - invalid navigation position")
 		return
 	end
 
-	LogService:Log("egg_rain_impact:OnInit - egg bp='" .. eggBp .. "' exists=" .. tostring(EntityService:IsBlueprintExist(eggBp)) .. " pos=" .. tostring(pos.x) .. "," .. tostring(pos.y) .. "," .. tostring(pos.z))
-
+	log.debug("egg_rain_impact:OnInit - egg bp='%s' exists=%s pos=%.2f,%.2f,%.2f",eggBp, tostring(EntityService:IsBlueprintExist(eggBp)), pos.x, pos.y, pos.z)
+	
 	local team = EntityService:GetTeam("no_team")
 	local egg  = EntityService:SpawnEntity(eggBp, pos, team)
 	
 	if egg == INVALID_ID then
-		LogService:Log("egg_rain_impact:OnInit - failed to spawn '" .. eggBp .. "'")
+		log.error("egg_rain_impact:OnInit - failed to spawn '%s'", eggBp)
 	else
 		local runtimeData = EntityService:GetOrCreateDatabase(egg)
 		runtimeData:SetFloat("hatch_time_min", hatchTimeMin)
@@ -69,7 +72,7 @@ function egg_rain_impact:OnInit()
 		runtimeData:SetInt("max_level", maxLevel)
 		runtimeData:SetString("unit_state_spawn", unitStateSpawn)
 
-		LogService:Log("egg_rain_impact:OnInit - configured timed egg " .. tostring(egg))
+		log.debug("egg_rain_impact:OnInit - configured timed egg %s", tostring(egg))
 	end
 end
 

@@ -1,4 +1,6 @@
 local egg = require("lua/units/ground/egg.lua")
+local debug_log = require("lua/utils/debug_log.lua")
+local log = debug_log.Get("timed_egg", debug_log.levels.WARN)
 
 local liquidTerrainTypes = {
 	magma = true,
@@ -47,7 +49,7 @@ function timed_egg:init()
 	end)
 
 	if not ok then
-		LogService:Log("timed_egg:init - " .. tostring(err))
+		log.error("timed_egg:init - %s", err)
 	end
 end
 
@@ -61,7 +63,7 @@ function timed_egg:OnLoad()
 	end)
 
 	if not ok then
-		LogService:Log("timed_egg:OnLoad - " .. tostring(err))
+		log.error("timed_egg:OnLoad - %s", err)
 	end
 end
 
@@ -84,7 +86,7 @@ function timed_egg:OnExecuteConfigure(state)
 	end)
 
 	if not ok then
-		LogService:Log("timed_egg:OnExecuteConfigure - " .. tostring(err))
+		log.error("timed_egg:OnExecuteConfigure - %s", err)
 	end
 end
 
@@ -100,7 +102,7 @@ function timed_egg:Configure(state)
 	self.unitStateSpawn    = ReadString(runtimeData, self.data, "unit_state_spawn", UNIT_AGGRESSIVE)
 
 	if self.creatureBlueprint == "" then
-		LogService:Log("timed_egg:Configure - creature_blueprint is empty")
+		log.error("timed_egg:Configure - creature_blueprint is empty")
 		state:Exit()
 		return
 	end
@@ -111,10 +113,12 @@ function timed_egg:Configure(state)
 	)
 	self.elapsed = 0
 
-	LogService:Log(
-		"timed_egg:Configure - creature='" .. self.creatureBlueprint ..
-		"' hatch=" .. tostring(self.hatchTime) ..
-		" levels=" .. tostring(self.minLevel) .. ".." .. tostring(self.maxLevel)
+	log.info(
+		"timed_egg:Configure - creature='%s' hatch=%.2f levels=%d..%d",
+		self.creatureBlueprint,
+		self.hatchTime,
+		self.minLevel,
+		self.maxLevel
 	)
 
 	self.timerState:ChangeState("timer")
@@ -126,7 +130,7 @@ function timed_egg:OnExecuteTimer(state, dt)
 	end)
 
 	if not ok then
-		LogService:Log("timed_egg:OnExecuteTimer - " .. tostring(err))
+		log.error("timed_egg:OnExecuteTimer - %s", err)
 	end
 end
 
@@ -143,23 +147,23 @@ function timed_egg:Hatch()
 	local creatureBlueprint = self:SelectCreatureBlueprint()
 
 	if creatureBlueprint == nil then
-		LogService:Log("timed_egg:Hatch - no creature blueprint found")
+		log.error("timed_egg:Hatch - no creature blueprint found")
 		return
 	end
 
 	local position = EntityService:GetPosition(self.entity)
 	local terrainType = EnvironmentService:GetTerrainTypeUnderEntity(self.entity)
 
-	LogService:Log("timed_egg:Hatch - terrain_type='" .. terrainType .. "'")
+	log.debug("timed_egg:Hatch - terrain_type='%s'", terrainType)
 
 	if liquidTerrainTypes[terrainType] then
-		LogService:Log("timed_egg:Hatch - rejected liquid terrain")
+		log.warning("timed_egg:Hatch - rejected liquid terrain")
 		EntityService:RequestDestroyPattern(self.entity, "spawn")
 		return
 	end
 
 	if UnitService:IsOnNavigationFreeSpace(position) == false then
-		LogService:Log("timed_egg:Hatch - invalid navigation position")
+		log.warning("timed_egg:Hatch - invalid navigation position")
 		EntityService:RequestDestroyPattern(self.entity, "spawn")
 		return
 	end
@@ -173,17 +177,18 @@ function timed_egg:Hatch()
 	local creature = EntityService:SpawnEntity(creatureBlueprint, position, team)
 
 	if creature == INVALID_ID then
-		LogService:Log("timed_egg:Hatch - failed to spawn '" .. creatureBlueprint .. "'")
+		log.error("timed_egg:Hatch - failed to spawn '%s'", creatureBlueprint)
 		return
 	end
 
 	UnitService:SetInitialState(creature, self.unitStateSpawn)
 	EntityService:RequestDestroyPattern(self.entity, "spawn")
 
-	LogService:Log(
-		"timed_egg:Hatch - spawned '" .. creatureBlueprint ..
-		"' entity=" .. tostring(creature) ..
-		" state='" .. self.unitStateSpawn .. "'"
+	log.info(
+		"timed_egg:Hatch - spawned '%s' entity=%s state='%s'",
+		creatureBlueprint,
+		tostring(creature),
+		self.unitStateSpawn
 	)
 end
 
@@ -217,7 +222,7 @@ function timed_egg:OnHatchedEvent(evt)
 	end)
 
 	if not ok then
-		LogService:Log("timed_egg:OnHatchedEvent - " .. tostring(err))
+		log.error("timed_egg:OnHatchedEvent - %s", err)
 	end
 end
 
