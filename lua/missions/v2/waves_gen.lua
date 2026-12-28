@@ -529,16 +529,29 @@ function Default_MpWaves(biomeOrParam, missionType, difficulty,  waves)
 			waves = GenerateWavesBlock({ difficulty = {          7, 8, 9 }, biomes = { biome }, levels = { 5 }, suffixes = { "ultra" },  repeatInterval = 1.8, spawnDelay = 0, weightDyn = 1.0,   mpAdditionalWaves = 1, diffSettings = ds},   waves)
 		end
 		
-	elseif Contains({"scout","exploration","temp"}, missionType) then
+	elseif Contains({"exploration","temp"}, missionType) then
 		if Contains({"brutal", "extreme", "coop_campaign_brutal"}, difficulty)  then
-			waves = GenerateWavesBlock({ difficulty = {       6, 7, 8,   }, bosses = { "dynamic" },                                      repeatInterval = 3,   spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
-			waves = GenerateWavesBlock({ difficulty = {                9 }, bosses = { "dynamic" },                                      repeatInterval = 2.5, spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {       6, 7, 8,   }, bosses = { "dynamic" },                                      repeatInterval = 3,   spawnDelay = 0, weightDynBr = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {                9 }, bosses = { "dynamic" },                                      repeatInterval = 2.5, spawnDelay = 0, weightDynBr = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {                9 }, biomes = { biome }, levels = { 6 }, suffixes = { "ultra" },  repeatInterval = 2.1, spawnDelay = 0, weightDynBr = 1.5, mpAdditionalWaves = 1, diffSettings = ds},   waves)
 	
 		elseif Contains({"hard", "coop_campaign_hard"}, difficulty)  then
 			waves = GenerateWavesBlock({ difficulty = {          7, 8, 9 }, bosses = { "dynamic" },                                      repeatInterval = 3,   spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {          7, 8, 9 }, biomes = { biome }, levels = { 5 }, suffixes = { "ultra" },  repeatInterval = 2.5, spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {          7, 8, 9 }, biomes = { biome }, levels = { 6 }, suffixes = { "alpha" },  repeatInterval = 2,   spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
 			
 		elseif Contains({"normal","default", "easy", "coop_campaign_normal", "coop_campaign_easy"}, difficulty) then 
-			waves = GenerateWavesBlock({ difficulty = {             8, 9 }, bosses = { "dynamic" },                                      repeatInterval = 4,   spawnDelay = 0, weightDynHd = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {             8, 9 }, bosses = { "dynamic" },                                      repeatInterval = 4,   spawnDelay = 0, weightDyn   = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {             8, 9 }, biomes = { biome }, levels = { 5 }, suffixes = { "alpha" },  repeatInterval = 3,   spawnDelay = 0, weightDyn   = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+		end
+		
+	elseif Contains({"scout"}, missionType) then
+		if Contains({"brutal", "extreme", "coop_campaign_brutal"}, difficulty)  then
+			waves = GenerateWavesBlock({ difficulty = {                9 }, bosses = { "dynamic" },                                      repeatInterval = 3,   spawnDelay = 0, weightDynBr = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			waves = GenerateWavesBlock({ difficulty = {                9 }, biomes = { biome }, levels = { 6 }, suffixes = { "ultra" },  repeatInterval = 3,   spawnDelay = 0, weightDynBr = 1.0, mpAdditionalWaves = 1, diffSettings = ds},   waves)
+			
+		elseif Contains({"hard", "coop_campaign_hard"}, difficulty)  then
+		elseif Contains({"normal","default", "easy", "coop_campaign_normal", "coop_campaign_easy"}, difficulty) then 
 		end
 	end
 	return waves
