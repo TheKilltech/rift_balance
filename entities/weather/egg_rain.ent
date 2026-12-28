@@ -56,6 +56,55 @@ EntityBlueprint  // egg_rain_projectile
 			}
 		}
 	}
+	
+	MeshDesc
+	{
+		mesh 		"meshes/units/ground/egg_nurglax.mesh"
+		material    "units/ground/egg_nurglax"
+	}
+	
+	SoundDesc
+	{
+		name 		"ambient/meteor"
+	}
+	
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				key "default"
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"8000"
+					explosion_min_power 	"6000"
+					//explosion_effect 		"effects/destructibles/magnetic_rock_small"	
+					
+					part_material	 		"units/ground/egg_nurglax"
+					part_prefix 			"meshes/props/special/magnetic_rocks/magnetic_rock_small_01"
+					part_effect 			"effects/enemies_generic/blood_trail_violet"
+					part_physics_material   "debris_heavy"
+					part_lifetime			"2"
+				}
+			}
+		}
+	}
+	
+	EffectDesc
+	{
+		EffectGroup
+		{
+			Effects
+			{
+				Effect
+				{
+					blueprint "effects/projectiles_and_trails/comet_trail_spore"
+				}
+			}
+		}
+	}
 }
 
 

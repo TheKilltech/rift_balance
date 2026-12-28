@@ -40,7 +40,7 @@ function egg_rain_impact:OnInit()
 	local pos           = EntityService:GetPosition(self.entity)
 	local terrainHeight = EnvironmentService:GetTerrainHeight(pos)
 	local terrainType   = EnvironmentService:GetTerrainTypeUnderEntity(self.entity)
-	pos.y = math.max(terrainHeight + 1.0, pos.y)
+	pos.y = math.max(terrainHeight + 0.1, pos.y)
 
 	LogService:Log("egg_rain_impact:OnInit - terrain_type='" .. terrainType .. "'")
 

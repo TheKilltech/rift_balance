@@ -163,6 +163,30 @@ EntityBlueprint  // timed_egg_stickrid
 		material	"units/ground/spawrot"
 		flags		"4"
 	}
+	
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type "centered"
+					explosion_max_power "5000"
+					explosion_min_power "2500"
+					explosion_effect_scale "1"
+					explosion_effect "effects/enemies_arachnoid/death"
+					part_prefix "meshes/units/ground/egg_spawrot"
+					part_material "units/ground/spawrot"
+					part_effect "effects/enemies_generic/blood_trail_green"
+					part_physics_material "gibs_light"
+				}
+
+				key "default"
+			}
+		}
+	}
 }
 
 EntityBlueprint  // timed_egg_canoptrix
@@ -196,6 +220,31 @@ EntityBlueprint  // timed_egg_canoptrix
 		mesh		"meshes/units/ground/spawner_canoptrix_eggs_01.mesh"
 		material	"units/ground/spawner_canoptrix_eggs"
 		flags		"4"
+	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"5000"
+					explosion_min_power 	"2500"
+					explosion_effect_scale 	"1.0"
+					explosion_effect 		"effects/enemies_canoptrix/death"
+					part_prefix 			"meshes/units/ground/spawner_canoptrix_eggs_01"
+					part_material 			"units/ground/spawner_canoptrix_eggs"
+					part_effect 			"effects/enemies_generic/blood_trail_red"
+					part_physics_material	"gibs_light"
+				}
+
+				key "default"
+			}
+		}
+		
 	}
 }
 
@@ -231,6 +280,32 @@ EntityBlueprint  // timed_egg_granan
 		material	"units/ground/spawner_granan_eggs"
 		flags		"4"
 	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"5000"
+					explosion_min_power 	"2500"
+					explosion_effect_scale 	"1.0"
+					explosion_effect 		"effects/enemies_granan/death"
+					part_prefix 			"meshes/units/ground/spawner_granan_eggs_01"
+					part_material 			"units/ground/spawner_granan_eggs"
+					part_effect 			"effects/enemies_generic/blood_trail_green"
+					part_physics_material	"gibs_light"					
+				}
+
+				key "default"
+			}					
+		}
+	
+	}
+
 }
 
 EntityBlueprint  // timed_egg_morirot
@@ -264,6 +339,31 @@ EntityBlueprint  // timed_egg_morirot
 		mesh		"meshes/units/ground/spawner_morirot_eggs_01.mesh"
 		material	"units/ground/spawner_morirot"
 		flags		"4"
+	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"5000"
+					explosion_min_power 	"2500"
+					explosion_effect_scale 	"1.0"
+					explosion_effect 		"effects/enemies_morirot/death"
+					part_prefix 			"meshes/units/ground/spawner_morirot_eggs_01"
+					part_material 			"units/ground/spawner_morirot"
+					part_effect 			"effects/enemies_generic/blood_trail_yellow"
+					part_physics_material	"gibs_light"
+				}
+
+				key "default"
+			}
+		}
+		
 	}
 }
 
@@ -299,6 +399,30 @@ EntityBlueprint  // timed_egg_mushbit
 		material	"units/ground/spawner_mushbit_eggs"
 		flags		"4"
 	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"5000"
+					explosion_min_power 	"2500"
+					explosion_effect_scale 	"1.0"
+					explosion_effect 		"effects/enemies_mushbit/death"
+					part_prefix 			"meshes/units/ground/spawner_mushbit_eggs_01"
+					part_material 			"units/ground/spawner_mushbit_eggs"
+					part_effect 			"effects/enemies_generic/blood_trail_violet"
+					part_physics_material	"gibs_light"
+				}
+
+				key "default"
+			}
+		}
+	}
 }
 
 EntityBlueprint  // timed_egg_wingmite
@@ -332,5 +456,29 @@ EntityBlueprint  // timed_egg_wingmite
 		mesh		"meshes/units/ground/egg_wingmite.mesh"
 		material	"units/ground/egg_wingmite"
 		flags		"4"
+	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type 			"centered"
+					explosion_max_power 	"5000"
+					explosion_min_power 	"2500"
+					explosion_effect_scale 	"1.0"
+					explosion_effect 		"effects/enemies_wingmite/death"
+					part_material	 		"units/ground/egg_wingmite"
+					part_prefix 			"meshes/units/ground/egg_wingmite"
+					part_effect 			"effects/enemies_generic/blood_trail_blue"
+					part_physics_material	"gibs_light"
+				}
+
+				key "default"
+			}
+		}
 	}
 }
