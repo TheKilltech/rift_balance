@@ -1,0 +1,90 @@
+<node_layout id="LuaBehaviourNode">
+  <value id="script" value="lua/graph/weather/egg_rain.lua"/>
+  <value id="database.Strings.StringData[0].key" value="blueprint"/>
+  <value id="database.Strings.StringData[1].key" value="type"/>
+  <value id="database.Strings.StringData[2].key" value="warning_bp"/>
+  <value id="database.Strings.StringData[3].key" value="egg_blueprint"/>
+  <value id="database.Strings.StringData[4].key" value="unit_state_spawn"/>
+  <value id="database.Integers.IntData[0].key" value="duration"/>
+  <value id="database.Integers.IntData[1].key" value="radius"/>
+  <value id="database.Integers.IntData[2].key" value="meteors_in_one_spawn"/>
+  <value id="database.Integers.IntData[3].key" value="duration_max"/>
+  <value id="database.Integers.IntData[4].key" value="min_level"/>
+  <value id="database.Integers.IntData[5].key" value="max_level"/>
+  <value id="database.Floats.FloatData[0].key" value="spawn_time"/>
+  <value id="database.Floats.FloatData[1].key" value="delay"/>
+  <value id="database.Floats.FloatData[2].key" value="hatch_time_min"/>
+  <value id="database.Floats.FloatData[3].key" value="hatch_time_max"/>
+
+  <row bgcolor="#42f4f4">
+    <text value="WEATHER EGG RAIN" width="360" align="center" font_weight="extra_bold"/>
+  </row>
+  <row bgcolor="#42f4f4">
+    <text value="Id:" width="30" align="left" font_weight="bold"/>
+    <input id="self_id" width="330" font_weight="bold"/>
+  </row>
+  <row bgcolor="#FFFFFF" height="1"/>
+  <row bgcolor="#000000" height="3"/>
+  <row bgcolor="#FFFFFF" height="1"/>
+
+  <row>
+    <text value="Weather Blueprint:" width="170" align="left" font_weight="bold"/>
+    <input text="blueprint" width="190" id="database.Strings.StringData[0].value" value="weather/egg_rain" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Egg Blueprint:" width="170" align="left" font_weight="bold"/>
+    <input text="egg_blueprint" width="190" id="database.Strings.StringData[3].value" value="units/ground/timed_egg_stickrid" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Min Hatch Time:" width="170" align="left" font_weight="bold"/>
+    <input text="hatch_time_min" width="190" id="database.Floats.FloatData[2].value" value="30" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Max Hatch Time:" width="170" align="left" font_weight="bold"/>
+    <input text="hatch_time_max" width="190" id="database.Floats.FloatData[3].value" value="45" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Min Level:" width="170" align="left" font_weight="bold"/>
+    <input type="int" min="0" max="2" text="min_level" width="190" id="database.Integers.IntData[4].value" value="0" font_weight="bold"/>
+  </row>
+  <row>
+    <text value="Max Level:" width="170" align="left" font_weight="bold"/>
+    <input type="int" min="0" max="2" text="max_level" width="190" id="database.Integers.IntData[5].value" value="2" font_weight="bold"/>
+  </row>
+  <row>
+    <text value="Initial State:" width="170" align="left" font_weight="bold"/>
+    <input text="unit_state_spawn" width="190" id="database.Strings.StringData[4].value" value="state_aggressive" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Duration:" width="170" align="left" font_weight="bold"/>
+    <input text="duration" width="190" id="database.Integers.IntData[0].value" value="60" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Max Duration:" width="170" align="left" font_weight="bold"/>
+    <input text="duration_max" width="190" id="database.Integers.IntData[3].value" value="60" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Radius:" width="170" align="left" font_weight="bold"/>
+    <input text="radius" width="190" id="database.Integers.IntData[1].value" value="120" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Eggs Per Spawn:" width="170" align="left" font_weight="bold"/>
+    <input text="meteors_in_one_spawn" width="190" id="database.Integers.IntData[2].value" value="1" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Spawn Interval:" width="170" align="left" font_weight="bold"/>
+    <input text="spawn_time" width="190" id="database.Floats.FloatData[0].value" value="0.1" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Single Spawn Delay:" width="170" align="left" font_weight="bold"/>
+    <input text="delay" width="190" id="database.Floats.FloatData[1].value" value="0" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Type:" width="170" align="left" font_weight="bold"/>
+    <list text="type" width="190" id="database.Strings.StringData[1].value" source="in_place,follow_player" value="in_place" font_weight="bold" valid_rule="not_empty"/>
+  </row>
+  <row>
+    <text value="Warning Blueprint:" width="170" align="left" font_weight="bold"/>
+    <input text="warning_bp" width="190" id="database.Strings.StringData[2].value" value="" font_weight="bold"/>
+  </row>
+</node_layout>

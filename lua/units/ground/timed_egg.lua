@@ -91,13 +91,13 @@ end
 function timed_egg:Configure(state)
 	local runtimeData = EntityService:GetOrCreateDatabase(self.entity)
 
-	self.creatureBlueprint = ReadString(runtimeData, self.data, "creature_blueprint", "")
-	self.hatchTimeMin = ReadFloat(runtimeData, self.data, "hatch_time_min", 10)
-	self.hatchTimeMax = ReadFloat(runtimeData, self.data, "hatch_time_max", 10)
-	self.minLevel = ReadInt(runtimeData, self.data, "min_level", 0)
-	self.maxLevel = ReadInt(runtimeData, self.data, "max_level", 0)
-	self.unitStateSpawn = ReadString(runtimeData, self.data, "unit_state_spawn", UNIT_AGGRESSIVE)
-	self.teamName = ReadString(runtimeData, self.data, "team", "")
+	self.creatureBlueprint = ReadString(nil, self.data, "creature_blueprint", "")
+	self.teamName          = ReadString(nil, self.data, "team", "")
+	self.hatchTimeMin      = ReadFloat(runtimeData, self.data, "hatch_time_min", 10)
+	self.hatchTimeMax      = ReadFloat(runtimeData, self.data, "hatch_time_max", 10)
+	self.minLevel          = ReadInt(runtimeData, self.data, "min_level", 0)
+	self.maxLevel          = ReadInt(runtimeData, self.data, "max_level", 0)
+	self.unitStateSpawn    = ReadString(runtimeData, self.data, "unit_state_spawn", UNIT_AGGRESSIVE)
 
 	if self.creatureBlueprint == "" then
 		LogService:Log("timed_egg:Configure - creature_blueprint is empty")

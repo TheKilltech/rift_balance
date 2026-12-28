@@ -6,13 +6,28 @@ FlowGraphBindings
 		{
 			StringData
 			{
-				value "weather/egg_rain"
-				key "weather_blueprint"
+				value "units/ground/timed_egg_canoptrix"
+				key "egg_blueprint"
 			}
 
 		}
 
 		Floats
+		{
+			FloatData
+			{
+				value "30"
+				key "hatch_time_min"
+			}
+
+			FloatData
+			{
+				value "45"
+				key "hatch_time_max"
+			}
+
+		}
+
 		Vectors
 		Integers
 		{
@@ -22,11 +37,88 @@ FlowGraphBindings
 				key "time"
 			}
 
+			IntData
+			{
+				value "0"
+				key "min_level"
+			}
+
+			IntData
+			{
+				value "2"
+				key "max_level"
+			}
+
 		}
 
 	}
 
 	Bindings
+	{
+		weather_egg_rain_0
+		{
+			//database@Floats@FloatData[2]@value "hatch_time_min"
+			database
+			{
+				Floats
+				{
+					FloatData[2]
+					{
+						value "hatch_time_min"
+					}
+
+					FloatData[3]
+					{
+						value "hatch_time_max"
+					}
+
+				}
+
+				Integers
+				{
+					IntData[0]
+					{
+						value "time"
+					}
+
+					IntData[3]
+					{
+						value "time"
+					}
+
+					IntData[4]
+					{
+						value "min_level"
+					}
+
+					IntData[5]
+					{
+						value "max_level"
+					}
+
+				}
+
+				Strings
+				{
+					StringData[3]
+					{
+						value "egg_blueprint"
+					}
+
+				}
+
+			}
+
+			//database@Floats@FloatData[3]@value "hatch_time_max"
+			//database@Integers@IntData[0]@value "time"
+			//database@Integers@IntData[3]@value "time"
+			//database@Integers@IntData[4]@value "min_level"
+			//database@Integers@IntData[5]@value "max_level"
+			//database@Strings@StringData[3]@value "egg_blueprint"
+		}
+
+	}
+
 	DynamicBindings
 }
 

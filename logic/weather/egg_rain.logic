@@ -1,13 +1,13 @@
-//editor "scroll(489.24,-563.10)|zoom(0.53)"
+//editor "scroll(1327.91,-260.83)|zoom(1.00)"
 FlowGraphTemplate
 {
-	version "3"
+	version "4"
 	editor "6741"
 	GraphNodes
 	{
 		LuaBehaviourNode
 		{
-			//editor "layout(event_start.xml)|pos(-279,63)"
+			//editor "layout(event_start.xml)|pos(-320,59)"
 			database
 			{
 				Integers
@@ -193,7 +193,7 @@ FlowGraphTemplate
 
 		LuaBehaviourNode
 		{
-			//editor "layout(weather_meteor_shower.xml)|pos(1490,-60)"
+			//editor "layout(weather_egg_rain.xml)|pos(1490,-60)"
 			database
 			{
 				Floats
@@ -208,6 +208,18 @@ FlowGraphTemplate
 					{
 						key "delay"
 						value "0.0"
+					}
+
+					FloatData
+					{
+						key "hatch_time_min"
+						value "30"
+					}
+
+					FloatData
+					{
+						key "hatch_time_max"
+						value "45"
 					}
 
 				}
@@ -235,7 +247,19 @@ FlowGraphTemplate
 					IntData
 					{
 						key "duration_max"
-						value "60"
+						value "120"
+					}
+
+					IntData
+					{
+						key "min_level"
+						value "0"
+					}
+
+					IntData
+					{
+						key "max_level"
+						value "2"
 					}
 
 				}
@@ -260,12 +284,24 @@ FlowGraphTemplate
 						value
 					}
 
+					StringData
+					{
+						key "egg_blueprint"
+						value "units/ground/timed_egg_stickrid"
+					}
+
+					StringData
+					{
+						key "creature_blueprint"
+						value "units/ground/stickrid"
+					}
+
 				}
 
 			}
 
-			script "lua/graph/weather/meteor_shower.lua"
-			self_id "weather_meteor_shower_0"
+			script "lua/graph/weather/egg_rain.lua"
+			self_id "weather_egg_rain_0"
 		}
 
 		LuaBehaviourNode
@@ -353,10 +389,10 @@ FlowGraphTemplate
 	{
 		default "interface_dialogue_show_warning"
 		interface_dialogue_show_end "event_end_0"
-		interface_dialogue_show_start "weather_meteor_shower_0"
+		interface_dialogue_show_start "weather_egg_rain_0"
 		interface_dialogue_show_warning "logic_wait_warning"
 		logic_wait_warning "interface_dialogue_show_start"
-		weather_meteor_shower_0 "interface_dialogue_show_end"
+		weather_egg_rain_0 "interface_dialogue_show_end"
 	}
 
 	GraphComments

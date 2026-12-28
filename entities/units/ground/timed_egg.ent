@@ -1,0 +1,336 @@
+EntityBlueprint  // timed_egg
+{
+	name "units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/stickrid"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"arachnoid"
+			spawn_effect		string:"effects/enemies_arachnoid/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	HealthDesc
+	{
+		max_health 					"10"
+		health 						"10"
+	}
+
+	MeshDesc
+	{
+		mesh "meshes/units/ground/egg_spawrot.mesh"
+		material "units/ground/spawrot"
+		flags "4"
+	}
+
+	TypeDesc
+	{
+		type "ground_unit|ground_unit_small"
+	}
+
+	TeamDesc
+	{
+		team "arachnoid"
+	}
+
+	PhysicsDesc
+	{
+		objects
+		{
+			PhysicsObjectDesc
+			{
+				type "static"
+				group_id "ground_unit"
+				physics_material "default"
+
+				Shapes
+				{
+					PhysicsBoxShape
+					{
+						x "2"
+						y "2"
+						z "2"
+
+						position
+						{
+							x "0"
+							y "1"
+							z "0"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	MinimapItemDesc
+	{
+		type "quad"
+		color
+		{
+			x "1"
+			y "0"
+			z "0"
+			w "1"
+		}
+		size
+		{
+			x "1"
+			y "1"
+		}
+
+		visibility "radar"
+		layer_group "enemies"
+	}
+
+	HighlightComponent
+	{
+	}
+
+	LootDesc
+	{
+		explosion_max_power "8000"
+		explosion_min_power "4000"
+	}
+
+	DestroyDesc
+	{
+		DestroyPatterns
+		{
+			Pair
+			{
+				value
+				{
+					explosion_type "centered"
+					explosion_max_power "5000"
+					explosion_min_power "2500"
+					explosion_effect_scale "1"
+					explosion_effect "effects/enemies_arachnoid/death"
+					part_prefix "meshes/units/ground/egg_spawrot"
+					part_material "units/ground/spawrot"
+					part_effect "effects/enemies_generic/blood_trail_green"
+					part_physics_material "gibs_light"
+				}
+
+				key "default"
+			}
+		}
+	}
+}
+
+EntityBlueprint  // timed_egg_stickrid
+{
+	name			"units/ground/timed_egg_stickrid"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/stickrid"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"arachnoid"
+			spawn_effect		string:"effects/enemies_arachnoid/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/egg_spawrot.mesh"
+		material	"units/ground/spawrot"
+		flags		"4"
+	}
+}
+
+EntityBlueprint  // timed_egg_canoptrix
+{
+	name			"units/ground/timed_egg_canoptrix"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/canoptrix"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"canoptrix"
+			spawn_effect		string:"effects/enemies_canoptrix/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/spawner_canoptrix_eggs_01.mesh"
+		material	"units/ground/spawner_canoptrix_eggs"
+		flags		"4"
+	}
+}
+
+EntityBlueprint  // timed_egg_granan
+{
+	name			"units/ground/timed_egg_granan"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/granan"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"canoptrix"
+			spawn_effect		string:"effects/enemies_granan/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/spawner_granan_eggs_01.mesh"
+		material	"units/ground/spawner_granan_eggs"
+		flags		"4"
+	}
+}
+
+EntityBlueprint  // timed_egg_morirot
+{
+	name			"units/ground/timed_egg_morirot"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/morirot"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"canoptrix"
+			spawn_effect		string:"effects/enemies_morirot/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/spawner_morirot_eggs_01.mesh"
+		material	"units/ground/spawner_morirot"
+		flags		"4"
+	}
+}
+
+EntityBlueprint  // timed_egg_mushbit
+{
+	name			"units/ground/timed_egg_mushbit"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/mushbit"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"canoptrix"
+			spawn_effect		string:"effects/enemies_mushbit/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/spawner_mushbit_eggs_01.mesh"
+		material	"units/ground/spawner_mushbit_eggs"
+		flags		"4"
+	}
+}
+
+EntityBlueprint  // timed_egg_wingmite
+{
+	name			"units/ground/timed_egg_wingmite"
+	base_blueprint	"units/ground/timed_egg"
+
+	LuaDesc
+	{
+		script "lua/units/ground/timed_egg.lua"
+
+		database
+		{
+			creature_blueprint	string:"units/ground/wingmite"
+			hatch_time_min		float:"60"
+			hatch_time_max		float:"90"
+			min_level			int:"0"
+			max_level			int:"2"
+			unit_state_spawn	string:"state_aggressive"
+			team				string:"canoptrix"
+			spawn_effect		string:"effects/enemies_wingmite/death"
+			min_scale			float:"0.8"
+			max_scale			float:"1.2"
+			grow				int:"1"
+			grow_speed			float:"2.0"
+		}
+	}
+
+	MeshDesc
+	{
+		mesh		"meshes/units/ground/egg_wingmite.mesh"
+		material	"units/ground/egg_wingmite"
+		flags		"4"
+	}
+}
