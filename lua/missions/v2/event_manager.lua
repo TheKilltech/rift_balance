@@ -209,7 +209,7 @@ function event_manager:UpdateEventGroups( resourceCheck )
 		progress = progress + 0.4
 	end
 	if ( campaignData:GetStringOrDefault("global.caverns_outpost_stage_2_complete", "" ) == "true" ) then 
-		self.availableEventGroups.resin_unlocked = true
+		--self.availableEventGroups.resin_unlocked = true
 		progress = progress + 0.1
 		cobaltAccess = true
 	end
@@ -472,11 +472,16 @@ function event_manager:CheckObjective( checkLastObjectiveSpawnTime, checkCurrent
 
 		if ( checkCurrentEventLevel == true ) then
 			if ( data.minDifficultyLevel > self.currentEventLevel ) then
-				LogService:Log( "event_manager:CheckObjective() - Current event level " .. tostring( self.currentEventLevel ) .." is not enough. Required : " .. tostring( data.minDifficultyLevel ) .. ", skipping" )
+				LogService:Log( "event_manager:CheckObjective() - skipping because current event level " .. tostring( self.currentEventLevel ) .." < " .. tostring( data.minDifficultyLevel ) .. " (required)" )
 				shouldRemove = true
 			end
 		end
-
+	
+		if ( data.eventGroup ~= nil and not self.availableEventGroups[ data.eventGroup ]) then
+			LogService:Log( "event_manager:CheckObjective() - skipping because event group ".. tostring( data.eventGroup) .." missing." )
+			shouldRemove = true
+		end
+		
 		if ( data.name == self.objectiveLastLogicFile ) then
 			LogService:Log( "event_manager:CheckObjective() - Remove last spawned objective : " .. data.fullName .. ", skipping" )
 			shouldRemove = true
@@ -561,6 +566,12 @@ function event_manager:PrepareEvents( gameState )
 			allowed = false
 		end
 	
+		if ( data.eventGroup ~= nil and not self.availableEventGroups[ data.eventGroup ]) then
+			LogService:Log( "event_manager:PrepareEvents() - skipping because event group ".. tostring( data.eventGroup) .." missing." )
+			table.insert( tableTmp, data )
+			allowed = false
+		end
+		
 		if ( ( data.gameStates ~= nil ) and ( self:HasGameState( data.gameStates, gameState ) == false ) and allowed ) then
 			LogService:Log( "event_manager:PrepareEvents() - skipping Action : " .. tostring( data.action )..". Current game state is " .. tostring( gameState ) ..". Action : " .. tostring( data.action ) .. " is only allowed in " .. tostring( data.gameStates ) )
 			table.insert( tableTmp, data )
@@ -1205,42 +1216,6 @@ function event_manager:StartAnEvent( gameState )
 	end
 end
 
-
-function event_manager:GetEventByWeight( currentStreamingData )
-    
-	LogService:Log( "event_manager:GetEventByWeight - checking events Probability." )	
-
-	local totalWeight = 0.0
-
-    local events = {}
-    for i = 1, #currentStreamingData, 1 do 
-
-        local rangeStart = totalWeight
-
-        if ( currentStreamingData[i].weight ~= nil )  then
-            totalWeight = totalWeight + currentStreamingData[i].weight
-        else
-            totalWeight = totalWeight + 1.0
-        end
-
-        local rangeEnd = totalWeight
-
-		LogService:Log( tostring( currentStreamingData[i].action ) .. " -  range : " .. tostring( rangeStart ) .. " - " .. tostring( rangeEnd ) )
-
-        events[i] = { min = rangeStart, max = rangeEnd, action = currentStreamingData[i].action }
-    end
-
-    local rand = math.random( 0.0, ( totalWeight * 100 ) - 1 ) / 100
-    LogService:Log("event_manager:GetEventByWeight - Random : " .. tostring( rand ) )
-
-    for i,event in ipairs( events ) do
-        if event.min <= rand and event.max > rand then
-			LogService:Log("event_manager:GetEventByWeight - Choosing " .. tostring( event.action ) .. " range: " .. tostring( event.min ) .. " - " .. tostring( event.max ) )
-            return event.action;
-        end
-    end
-
-end
 
 function event_manager:ChangeTimeOfDay()
 	if ( self.timeOfDay ~= "" ) then
