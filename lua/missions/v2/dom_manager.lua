@@ -359,6 +359,11 @@ function dom_mananger:OnLoad()
 end
 
 function dom_mananger:FillInitialParamsDomManager()
+	for group,isActive in pairs(self.availableEventGroups) do 
+		if isActive then
+			self:AddAttackGroup( group )
+		end
+	end	
 	for group in Iter( self.availableAttackGroups ) do 
 		self.availableEventGroups[group] = true
 	end
@@ -807,17 +812,17 @@ function dom_mananger:ForceGroupNextAttack( groupName )
 end
 
 function dom_mananger:AddAttackGroup( groupName )
-	self:VerboseLog( "OnLuaGlobalEvent : DOMEventName_DOMAddAttackGroup : " .. tostring( groupName ) )
+	self:VerboseLog( "AddAttackGroup : DOMEventName_DOMAddAttackGroup : " .. tostring( groupName ) )
 
 	if ( self:IsGroupWaveExist( groupName ) == true ) then
 		if ( self:IsAvailableAttackGroupExist( groupName ) == false ) then
 			self:VerboseLog( "AddAttackGroup : success - adding to the wave pool : " .. tostring( groupName ) )
 			self.availableAttackGroups[#self.availableAttackGroups + 1] = groupName
 		else
-			self:VerboseLog( "AddAttackGroup : already added : " .. tostring( groupName ) )
+			self:VerboseLog( "AddAttackGroup : skipped, already added : " .. tostring( groupName ) )
 		end		
 	else
-		self:VerboseLog( "AddAttackGroup : failed : " .. tostring( groupName ) .. " does not exist in rules.waves" )
+		self:VerboseLog( "AddAttackGroup : skipped : " .. tostring( groupName ) .. " does not exist in rules.waves" )
 	end
 	for group in Iter( self.availableAttackGroups ) do 
 		self.availableEventGroups[group] = true
